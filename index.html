@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061225">
+  <title>For My Moonlight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="shooting-star"></div>
+    <div class="moon-wrap"><div class="moon"></div></div>
+    <div class="sun-wrap"><div class="sun"></div></div>
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="mountain mountain-back"></div>
+    <div class="mountain mountain-front"></div>
+    <div class="horizon-glow"></div>
+  </div>
+
+  <main class="experience">
+    <div class="topline">
+      <span id="liveDate"></span>
+      <span class="step-counter" id="stepCounter">01 / 04</span>
+    </div>
+
+    <section class="step active" data-step="0" aria-labelledby="title-one">
+      <p class="eyebrow">A little journey beneath the stars</p>
+      <h1 id="title-one">Somewhere between<br><em>the moon and you.</em></h1>
+      <p class="intro">Before the year changes, I have something special I'd like you to see.</p>
+
+      <button class="next-button begin-button" id="beginButton" type="button" disabled>
+        <span id="beginButtonLabel">Opens in --:--:--</span>
+        <span aria-hidden="true">🔒</span>
+      </button>
+      <p class="quiet-note">Take your time. There's no rush.</p>
+    </section>
+
+    <section class="step" data-step="1" aria-labelledby="title-two" aria-hidden="true">
+      <p class="eyebrow">A few words from my heart</p>
+      <h2 id="title-two">First, <em>I'm sorry.</em></h2>
+      <div class="message-card">
+        <p>I'm genuinely, wholeheartedly sorry for being away for six months. I know I can't turn back time or get those moments back, but if I could change one thing, it would be not having to spend so long away from you.</p>
+        <p>You are so much more important to me than I probably manage to express. Your presence in my life means more than words could ever properly explain.</p>
+        <p>I'm sorry for every moment my absence made you feel that I wasn't there, for every conversation we missed, and for all the time I couldn't be the friend you deserved.</p>
+      </div>
+      <button class="next-button" type="button">There's one more thing <span>→</span></button>
+    </section>
+
+    <section class="step" data-step="2" aria-labelledby="title-three" aria-hidden="true">
+      <p class="eyebrow">A promise, not just words</p>
+      <h2 id="title-three">I won't let the silence<br><em>come between us again.</em></h2>
+      <div class="promise-card">
+        <p>I don't want to disappear from your life like that ever again. No matter how difficult things get, I'll communicate, I'll try, and I'll make sure you don't have to wonder whether I've left again.</p>
+        <p>I can't promise that life will always be easy or that I'll always have the perfect words, but I can promise that I'll never willingly let silence replace our friendship again.</p>
+        <div class="promise-mark">✦</div>
+      </div>
+      <button class="next-button" type="button">Let's welcome the new year <span>→</span></button>
+    </section>
+
+    <section class="step final-step" data-step="3" aria-labelledby="title-four" aria-hidden="true">
+      <p class="eyebrow">The first light of a new beginning</p>
+      <div class="countdown-panel" id="countdownPanel" aria-live="polite">
+        <p class="countdown-label">UNTIL THE NEW YEAR</p>
+        <div class="countdown-grid">
+          <div><strong id="days">00</strong><span>DAYS</span></div>
+          <div><strong id="hours">00</strong><span>HOURS</span></div>
+          <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+          <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <p class="countdown-note">A new year is almost here. ✦</p>
+      </div>
+
+      <div id="newYearReveal" class="new-year-reveal" hidden>
+        <h2 id="title-four">Happy New Year,<br><em>my moon.</em></h2>
+        <div class="final-message">
+          <p>May this year bring you healing, good health, and a little more peace with every passing day. I hope the things that have been weighing on your heart begin to feel lighter, and that life gives you more reasons to smile than to worry.</p>
+          <p>Please be gentle with yourself. You don't have to figure everything out at once, and you don't have to pretend to be okay every day. Even on the difficult days, you are worthy of love, care, patience, and all the good things still waiting for you.</p>
+          <p>I hope you find strength when things feel heavy, comfort when you need it, and people who remind you that you are never alone. I'm wishing you brighter mornings, peaceful nights, lovely little surprises, and countless moments that make being here feel beautiful.</p>
+          <p>Thank you for still being someone so special to me. Thank you for being you. As the moon gives way to the first sunrise of this new year, I hope we make countless more memories together.</p>
+          <p class="signature">You matter to me. More than you know. <span>♥</span></p>
+        </div>
+        <p class="year">2027</p>
+        <button class="replay-button" type="button" id="replayButton">↺ Watch it again</button>
+      </div>
+    </section>
+
+    <div class="progress" aria-label="Journey progress">
+      <span class="progress-dot current"></span>
+      <span class="progress-dot"></span>
+      <span class="progress-dot"></span>
+      <span class="progress-dot"></span>
+    </div>
+  </main>
+</body>
+</html>
