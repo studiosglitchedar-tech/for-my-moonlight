@@ -228,3 +228,22 @@ body.day .progress-dot.current { background: #805d48; }
   .final-step .final-message p { font-size: .94rem; line-height: 1.48; margin-bottom: 11px; }
   .final-step .year { margin: 2px 0 12px; }
 }
+
+
+/* Quiet ambient soundtrack control */
+.music-toggle {
+  position: fixed; z-index: 20; top: 22px; right: 24px;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 14px; border: 1px solid rgba(226, 213, 190, .34);
+  border-radius: 999px; color: #e8dfd0;
+  background: rgba(7, 18, 34, .48); backdrop-filter: blur(12px);
+  font: 500 .68rem/1 var(--sans); letter-spacing: .08em;
+  cursor: pointer; transition: background .25s, border-color .25s, transform .25s;
+}
+.music-toggle:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
+.music-toggle[aria-pressed="true"] { border-color: rgba(244,201,138,.65); color: #f4d9ad; }
+.music-icon { font-size: 1.05rem; line-height: .8; }
+body.day .music-toggle { color: #4c4b4a; border-color: rgba(66,65,61,.32); background: rgba(255,255,255,.25); }
+@media (max-width: 600px) {
+  .music-toggle { top: 14px; right: 14px; padding: 9px 11px; font-size: .62rem; }
+}

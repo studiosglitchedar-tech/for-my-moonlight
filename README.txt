@@ -21,3 +21,11 @@ Publish with GitHub Pages:
 
 Note:
 The countdown targets are set for the 2026–2027 New Year. To reuse the site in another year, update beginTarget and newYearTarget in script.js and the year text in index.html.
+
+
+BACKGROUND MUSIC
+- Original 32-second ambient piano and soft pad loop: music/moonlight-ambient.wav
+- Music begins when the visitor presses "Let's begin".
+- The floating Music on/off control can pause or resume it.
+- The soundtrack loops continuously and fades in/out gently.
+- The audio is generated for this project; no external streaming service is required.

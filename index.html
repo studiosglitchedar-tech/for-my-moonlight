@@ -24,7 +24,12 @@
     <div class="horizon-glow"></div>
   </div>
 
-  <main class="experience">
+
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn music on">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span id="musicLabel">Music off</span>
+    </button>
+\n  <audio id="backgroundMusic" src="music/moonlight-ambient.wav" preload="auto" loop></audio>\n\n  <main class="experience">
     <div class="topline">
       <span id="liveDate"></span>
       <span class="step-counter" id="stepCounter">01 / 04</span>

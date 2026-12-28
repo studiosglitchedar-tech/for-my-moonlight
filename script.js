@@ -11,6 +11,58 @@
   const beginButtonLabel = document.getElementById("beginButtonLabel");
   const countdownPanel = document.getElementById("countdownPanel");
   const newYearReveal = document.getElementById("newYearReveal");
+  const backgroundMusic = document.getElementById("backgroundMusic");
+  const musicToggle = document.getElementById("musicToggle");
+  const musicLabel = document.getElementById("musicLabel");
+  let musicFadeTimer = null;
+
+  function setMusicButton(isPlaying) {
+    if (!musicToggle) return;
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    musicToggle.setAttribute("aria-label", isPlaying ? "Turn music off" : "Turn music on");
+    if (musicLabel) musicLabel.textContent = isPlaying ? "Music on" : "Music off";
+  }
+
+  function fadeMusicTo(target, pauseAfter = false) {
+    if (!backgroundMusic) return;
+    if (musicFadeTimer) window.clearInterval(musicFadeTimer);
+    const startVolume = backgroundMusic.volume;
+    const steps = 24;
+    let step = 0;
+    musicFadeTimer = window.setInterval(() => {
+      step += 1;
+      backgroundMusic.volume = Math.max(0, Math.min(1, startVolume + (target - startVolume) * (step / steps)));
+      if (step >= steps) {
+        window.clearInterval(musicFadeTimer);
+        musicFadeTimer = null;
+        if (pauseAfter) backgroundMusic.pause();
+      }
+    }, 65);
+  }
+
+  async function startMusic() {
+    if (!backgroundMusic) return;
+    try {
+      backgroundMusic.volume = 0;
+      await backgroundMusic.play();
+      setMusicButton(true);
+      fadeMusicTo(0.24);
+    } catch (error) {
+      setMusicButton(false);
+      if (musicLabel) musicLabel.textContent = "Tap for music";
+    }
+  }
+
+  function stopMusic() {
+    if (!backgroundMusic) return;
+    fadeMusicTo(0, true);
+    setMusicButton(false);
+  }
+
+  musicToggle?.addEventListener("click", () => {
+    if (backgroundMusic?.paused) startMusic();
+    else stopMusic();
+  });
 
   // Fixed India-time targets: 5 minutes before midnight, and New Year midnight.
   const beginTarget = new Date("2026-12-31T23:55:00+05:30").getTime();
