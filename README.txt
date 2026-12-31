@@ -29,3 +29,15 @@ BACKGROUND MUSIC
 - The floating Music on/off control can pause or resume it.
 - The soundtrack loops continuously and fades in/out gently.
 - The audio is generated for this project; no external streaming service is required.
+
+
+PAGE 5 — SONG EXPERIENCE
+- Page 5 follows the New Year wish via the button “Let this song say the rest”.
+- “Dekho Na” starts at 0:00 and is stopped at 1:30.
+- Lyrics are displayed from 0:24 to 1:20. Cue times are approximate and should be fine-tuned against the exact audio.
+- The song fades from 1:25 to 1:30. There is no replay-song control on Page 5.
+- The ambient website track is paused and its control is hidden on Page 5.
+- To enable the post-song instrumental continuation, place the separated accompaniment stem at music/dekho-na-instrumental.mp3. The site will fade it in at 1:30 and loop it quietly.
+
+
+PREVIEW BUILD: Both countdowns are bypassed for inspection. The production countdowns are not changed in the original project.

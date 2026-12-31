@@ -29,10 +29,13 @@
       <span class="music-icon" aria-hidden="true">♫</span>
       <span id="musicLabel">Music off</span>
     </button>
-\n  <audio id="backgroundMusic" src="music/moonlight-ambient.wav" preload="auto" loop></audio>\n\n  <main class="experience">
+
+  <audio id="backgroundMusic" src="music/moonlight-ambient.wav" preload="auto" loop></audio>
+
+  <main class="experience">
     <div class="topline">
       <span id="liveDate"></span>
-      <span class="step-counter" id="stepCounter">01 / 04</span>
+      <span class="step-counter" id="stepCounter">01 / 05</span>
     </div>
 
     <section class="step active" data-step="0" aria-labelledby="title-one">
@@ -40,9 +43,9 @@
       <h1 id="title-one">Somewhere between<br><em>the moon and you.</em></h1>
       <p class="intro">Before the year changes, I have something I want to tell you.</p>
 
-      <button class="next-button begin-button" id="beginButton" type="button" disabled>
-        <span id="beginButtonLabel">Opens in --:--:--</span>
-        <span aria-hidden="true">🔒</span>
+      <button class="next-button begin-button" id="beginButton" type="button">
+        <span id="beginButtonLabel">Let's begin</span>
+        <span aria-hidden="true">→</span>
       </button>
       <p class="quiet-note">Take your time. There's no rush.</p>
     </section>
@@ -71,7 +74,7 @@
 
     <section class="step final-step" data-step="3" aria-labelledby="title-four" aria-hidden="true">
       <p class="eyebrow">The first light of a new beginning</p>
-      <div class="countdown-panel" id="countdownPanel" aria-live="polite">
+      <div class="countdown-panel" id="countdownPanel" aria-live="polite" hidden>
         <p class="countdown-label">UNTIL THE NEW YEAR</p>
         <div class="countdown-grid">
           <div><strong id="days">00</strong><span>DAYS</span></div>
@@ -82,7 +85,7 @@
         <p class="countdown-note">A new year is almost here. ✦</p>
       </div>
 
-      <div id="newYearReveal" class="new-year-reveal" hidden>
+      <div id="newYearReveal" class="new-year-reveal">
         <h2 id="title-four">Happy New Year,<br><em>my moon.</em></h2>
         <div class="final-message">
           <p>May this year bring you healing, good health, and a little more peace with every passing day. I hope the things that have been weighing on your heart begin to feel lighter, and that life gives you more reasons to smile than to worry.</p>
@@ -92,12 +95,37 @@
           <p class="signature">You matter to me. More than you know. <span>♥</span></p>
         </div>
         <p class="year">2027</p>
-        <button class="replay-button" type="button" id="replayButton">↺ Watch it again</button>
+        <button class="next-button song-transition-button" type="button" id="openSongButton">Let this song say the rest <span>→</span></button>
       </div>
+    </section>
+
+    <section class="step song-step" data-step="4" aria-labelledby="songTitle" aria-hidden="true">
+      <p class="eyebrow">A little something, just for you</p>
+      <h2 id="songTitle">Let the moment <em>stay a little longer.</em></h2>
+      <div class="song-visual" aria-live="off">
+        <div class="song-orbit" aria-hidden="true"><span>✦</span></div>
+        <div class="song-heading" id="songHeading">
+          <p class="song-kicker">NOW PLAYING</p>
+          <p class="song-name">Dekho Na</p>
+          <p class="song-artist">Saksham Sahu · Smriti Thakur</p>
+        </div>
+        <div class="lyric-stage" id="lyricStage" aria-live="polite" hidden>
+          <p class="lyric-line lyric-before" id="lyricBefore"></p>
+          <p class="lyric-line lyric-current" id="lyricCurrent"></p>
+          <p class="lyric-line lyric-after" id="lyricAfter"></p>
+        </div>
+        <div class="song-progress-track"><span id="songProgress"></span></div>
+        <p class="song-time" id="songTime">00:00 / 01:30</p>
+        <p class="song-note" id="songNote">Stay here for a little while. 🌙</p>
+        <p class="special-message" id="specialMessage" hidden>You are special💖,Moonlight</p>
+      </div>
+      <audio id="dekhoNaAudio" src="music/Dekho Na(KoshalWorld.Com).mp3" preload="auto"></audio>
+      <audio id="dekhoNaInstrumental" src="music/dekho-na-instrumental.mp3" preload="auto" loop></audio>
     </section>
 
     <div class="progress" aria-label="Journey progress">
       <span class="progress-dot current"></span>
+      <span class="progress-dot"></span>
       <span class="progress-dot"></span>
       <span class="progress-dot"></span>
       <span class="progress-dot"></span>

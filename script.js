@@ -5,7 +5,6 @@
   const dots = [...document.querySelectorAll(".progress-dot")];
   const counter = document.getElementById("stepCounter");
   const stars = document.getElementById("stars");
-  const replayButton = document.getElementById("replayButton");
   const liveDate = document.getElementById("liveDate");
   const beginButton = document.getElementById("beginButton");
   const beginButtonLabel = document.getElementById("beginButtonLabel");
@@ -15,6 +14,21 @@
   const musicToggle = document.getElementById("musicToggle");
   const musicLabel = document.getElementById("musicLabel");
   let musicFadeTimer = null;
+  const dekhoNaAudio = document.getElementById("dekhoNaAudio");
+  const dekhoNaInstrumental = document.getElementById("dekhoNaInstrumental");
+  const lyricBefore = document.getElementById("lyricBefore");
+  const lyricCurrent = document.getElementById("lyricCurrent");
+  const lyricAfter = document.getElementById("lyricAfter");
+  const songProgress = document.getElementById("songProgress");
+  const songTime = document.getElementById("songTime");
+  const songNote = document.getElementById("songNote");
+  const specialMessage = document.getElementById("specialMessage");
+  const songHeading = document.getElementById("songHeading");
+  const songVisual = document.querySelector(".song-visual");
+  let songAnimationFrame = 0;
+  let instrumentalStarted = false;
+  let titleFaded = false;
+  let specialShown = false;
 
   function setMusicButton(isPlaying) {
     if (!musicToggle) return;
@@ -59,14 +73,157 @@
     setMusicButton(false);
   }
 
+  const lyricCues = [
+    [24, 27, "Kyun aise main takta hoon"],
+    [27, 30, "Teri baatein kyun karta hoon"],
+    [30, 33, "Main tum par kyun marta hoon"],
+    [33, 36, "Tum khud hi dekho…"],
+    [36, 39, "Mere haathon ki lakeeron mein"],
+    [39, 42, "Tera kuchh apna hai"],
+    [42, 45, "Main kisse kya kahunga"],
+    [45, 48, "Tum aakar dekho…"],
+    [48, 51, "Main dil ki baat apne"],
+    [51, 54, "Tere dil se hi kahunga"],
+    [54, 57, "Main kaayar chaahe jitna (Aa)"],
+    [57, 60, "Par milkar hi kahunga"],
+    [60, 63, "Main milkar hi kahunga"],
+    [63, 66, "Tum sun lena (Aa…)"],
+    [66, 69, "Kyun aise main takta hoon?"],
+    [69, 72, "Teri baatein kyun karta hoon"],
+    [72, 75, "Main tum par kyun marta hoon"],
+    [75, 78, "Tum khud hi dekho…"],
+    [78, 80, "Dekho na (Aa…)" ]
+  ];
+
+  function formatSongTime(seconds) {
+    const safe = Math.max(0, Math.floor(seconds));
+    return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
+  }
+
+  function updateLyrics() {
+    if (!dekhoNaAudio || currentStep !== 4) return;
+    const t = dekhoNaAudio.currentTime;
+
+    // Strictly separate the title, lyric, and dedication layers.
+    // Title is fully visible through 0:20, then fades linearly until 0:23.
+    if (songHeading) {
+      if (t < 20) {
+        songHeading.hidden = false;
+        songHeading.style.opacity = "1";
+        songHeading.style.visibility = "visible";
+      } else if (t < 23) {
+        songHeading.hidden = false;
+        songHeading.style.visibility = "visible";
+        songHeading.style.opacity = String(1 - ((t - 20) / 3));
+      } else {
+        songHeading.hidden = true;
+        songHeading.style.opacity = "0";
+      }
+    }
+
+    const showLyrics = t >= 24 && t < 80;
+    if (lyricStage) lyricStage.hidden = !showLyrics;
+    const index = showLyrics ? lyricCues.findIndex(([start, end]) => t >= start && t < end) : -1;
+    const current = index >= 0 ? lyricCues[index][2] : "";
+    const previous = index > 0 ? lyricCues[index - 1][2] : "";
+    const next = index >= 0 && index < lyricCues.length - 1 ? lyricCues[index + 1][2] : "";
+    if (lyricCurrent) lyricCurrent.textContent = current;
+    if (lyricBefore) lyricBefore.textContent = previous;
+    if (lyricAfter) lyricAfter.textContent = next;
+
+    // At 1:20 the final dedication replaces the lyric stage and fades in over 3 seconds.
+    if (specialMessage && t >= 80 && !specialShown) {
+      specialShown = true;
+      if (lyricStage) lyricStage.hidden = true;
+      specialMessage.hidden = false;
+      specialMessage.classList.remove("special-visible");
+      void specialMessage.offsetWidth;
+      specialMessage.classList.add("special-visible");
+    }
+    if (songProgress) songProgress.style.width = `${Math.min(100, (t / 89) * 100)}%`;
+    if (songTime) songTime.textContent = `${formatSongTime(Math.min(t, 89))} / 01:29`;
+
+    // Fade from 1:24 to 1:29, then hard-stop at exactly 1:29.
+    if (t >= 84 && t < 89) dekhoNaAudio.volume = Math.max(0, 1 - ((t - 84) / 5));
+    if (t >= 89 && !instrumentalStarted) {
+      instrumentalStarted = true;
+      dekhoNaAudio.pause();
+      dekhoNaAudio.currentTime = 89;
+      dekhoNaAudio.volume = 0;
+      if (lyricCurrent) lyricCurrent.textContent = "";
+      if (lyricBefore) lyricBefore.textContent = "";
+      if (lyricAfter) lyricAfter.textContent = "";
+      if (specialMessage) {
+        specialMessage.hidden = false;
+        specialMessage.classList.add("special-visible");
+      }
+      if (lyricStage) lyricStage.hidden = true;
+      if (songNote) songNote.textContent = "Stay a little longer beneath the stars. 🌙";
+      if (dekhoNaInstrumental) {
+        dekhoNaInstrumental.volume = 0;
+        dekhoNaInstrumental.play().then(() => {
+          const fadeStart = performance.now();
+          const fadeIn = now => {
+            const progress = Math.min(1, (now - fadeStart) / 3000);
+            dekhoNaInstrumental.volume = 0.18 * progress;
+            if (progress < 1) requestAnimationFrame(fadeIn);
+          };
+          requestAnimationFrame(fadeIn);
+        }).catch(() => {});
+      }
+      return;
+    }
+    if (t < 84) dekhoNaAudio.volume = 1;
+    songAnimationFrame = requestAnimationFrame(updateLyrics);
+  }
+
+  async function enterSongPage() {
+    if (backgroundMusic) {
+      if (musicFadeTimer) window.clearInterval(musicFadeTimer);
+      backgroundMusic.pause();
+      backgroundMusic.currentTime = 0;
+    }
+    setMusicButton(false);
+    document.body.classList.remove("day");
+    showStep(4);
+    instrumentalStarted = false;
+    titleFaded = false;
+    specialShown = false;
+    if (songHeading) { songHeading.hidden = false; songHeading.style.opacity = "1"; songHeading.style.visibility = "visible"; }
+    if (lyricStage) lyricStage.hidden = true;
+    songVisual?.classList.remove("title-fading");
+    if (lyricCurrent) lyricCurrent.textContent = "";
+    if (lyricBefore) lyricBefore.textContent = "";
+    if (lyricAfter) lyricAfter.textContent = "";
+    if (specialMessage) {
+      specialMessage.hidden = true;
+      specialMessage.classList.remove("special-visible");
+    }
+    if (dekhoNaInstrumental) { dekhoNaInstrumental.pause(); dekhoNaInstrumental.currentTime = 0; }
+    if (dekhoNaAudio) {
+      dekhoNaAudio.pause();
+      dekhoNaAudio.currentTime = 0;
+      dekhoNaAudio.volume = 1;
+      try {
+        await dekhoNaAudio.play();
+        cancelAnimationFrame(songAnimationFrame);
+        songAnimationFrame = requestAnimationFrame(updateLyrics);
+      } catch (error) {
+        if (songNote) songNote.textContent = "Tap the page to allow the song to play.";
+      }
+    }
+  }
+
+  document.getElementById("openSongButton")?.addEventListener("click", enterSongPage);
+
   musicToggle?.addEventListener("click", () => {
     if (backgroundMusic?.paused) startMusic();
     else stopMusic();
   });
 
   // Fixed India-time targets: 5 minutes before midnight, and New Year midnight.
-  const beginTarget = new Date("2026-12-31T23:55:00+05:30").getTime();
-  const newYearTarget = new Date("2027-01-01T00:00:00+05:30").getTime();
+  const beginTarget = 0;
+  const newYearTarget = 0;
 
   let currentStep = 0;
 
@@ -97,44 +254,17 @@
     return days > 0 ? `${days}d ${clock}` : clock;
   }
 
+  // Timer-free inspection preview: all other behaviour remains unchanged.
   function updateTimers() {
-    const now = Date.now();
-    const beginRemaining = beginTarget - now;
-
-    if (beginButton && beginButtonLabel) {
-      if (beginRemaining > 0) {
-        beginButton.disabled = true;
-        beginButtonLabel.textContent = `Opens in ${formatCountdown(beginRemaining)}`;
-        beginButton.setAttribute("aria-label", `Let's begin in ${formatCountdown(beginRemaining)}`);
-      } else {
-        beginButton.disabled = false;
-        beginButtonLabel.textContent = "Let's begin";
-        beginButton.setAttribute("aria-label", "Let's begin");
-        const lockIcon = beginButton.querySelector('[aria-hidden="true"]');
-        if (lockIcon) lockIcon.textContent = "→";
-      }
+    if (beginButton) {
+      beginButton.disabled = false;
+      if (beginButtonLabel) beginButtonLabel.textContent = "Let's begin";
+      beginButton.setAttribute("aria-label", "Let's begin");
+      const lockIcon = beginButton.querySelector('[aria-hidden="true"]');
+      if (lockIcon) lockIcon.textContent = "→";
     }
-
-    const remaining = newYearTarget - now;
-    const newYearHasArrived = remaining <= 0;
-
-    if (countdownPanel) countdownPanel.hidden = newYearHasArrived;
-    if (newYearReveal) newYearReveal.hidden = !newYearHasArrived;
-
-    if (!newYearHasArrived) {
-      const totalSeconds = Math.floor(remaining / 1000);
-      const values = {
-        days: Math.floor(totalSeconds / 86400),
-        hours: Math.floor((totalSeconds % 86400) / 3600),
-        minutes: Math.floor((totalSeconds % 3600) / 60),
-        seconds: totalSeconds % 60
-      };
-
-      Object.entries(values).forEach(([id, value]) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = String(value).padStart(2, "0");
-      });
-    }
+    if (countdownPanel) countdownPanel.hidden = true;
+    if (newYearReveal) newYearReveal.hidden = false;
   }
 
   // Decorative stars.
@@ -162,21 +292,26 @@
     });
 
     dots.forEach((dot, i) => dot.classList.toggle("current", i === currentStep));
-    if (counter) counter.textContent = `${String(currentStep + 1).padStart(2, "0")} / 04`;
+    if (counter) counter.textContent = `${String(currentStep + 1).padStart(2, "0")} / 05`;
 
     document.body.classList.toggle("day", currentStep === 3);
+    document.body.classList.toggle("song-mode", currentStep === 4);
     if (currentStep === 3) updateTimers();
+    if (currentStep !== 4) {
+      cancelAnimationFrame(songAnimationFrame);
+      if (dekhoNaAudio && !dekhoNaAudio.paused) dekhoNaAudio.pause();
+      if (dekhoNaInstrumental && !dekhoNaInstrumental.paused) dekhoNaInstrumental.pause();
+    }
   }
 
   document.querySelectorAll(".next-button").forEach(button => {
     button.addEventListener("click", () => showStep(currentStep + 1));
   });
 
-  replayButton?.addEventListener("click", () => showStep(0));
 
   document.addEventListener("keydown", event => {
     if (event.key === "ArrowRight" && currentStep === 0 && beginButton?.disabled) return;
-    if (event.key === "ArrowRight" && currentStep < 3) showStep(currentStep + 1);
+    if (event.key === "ArrowRight" && currentStep < 4) showStep(currentStep + 1);
     if (event.key === "ArrowLeft" && currentStep > 0) showStep(currentStep - 1);
   });
 
